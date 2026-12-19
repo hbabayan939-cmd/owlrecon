@@ -66,9 +66,15 @@ flowchart LR
 
 The CLI shell uses Python's standard library and can be run from the repository:
 
+### Windows
 ```bash
 python owlrecon.py --help
 python owlrecon.py --version
+```
+### Linux/MacOS
+```bash
+python3 owlrecon.py --help
+python3 owlrecon.py --version
 ```
 
 These commands display CLI information only. No discovery or scanning functionality is implemented yet; setup instructions and supported platforms will be documented as the project develops.
