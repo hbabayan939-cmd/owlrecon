@@ -1,12 +1,11 @@
-import argparse
 import sys
-
-from modules import port_scan
+import argparse
+from modules import port_scan, sys_enum
 
 def main():
     parser = argparse.ArgumentParser(description="OwlRecon - Simple recon tool")
-    parser.add_argument("module", choices=["port_scan", "sys-enum"])
-    parser.add_argument("target")
+    parser.add_argument("module", choices=["port_scan", "sys_enum"])
+    parser.add_argument("target", nargs="?")
     parser.add_argument("ports", nargs="?")
     args = parser.parse_args()
 
@@ -16,7 +15,7 @@ def main():
             sys.exit(1)
         port_scan.run(args.target, args.ports)
     elif args.module == "sys_enum":
-        print("sys_enum not realised")
+        sys_enum.run()
 
 if __name__ == "__main__":
     main()
