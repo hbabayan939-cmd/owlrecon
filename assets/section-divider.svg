@@ -1,12 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 10" role="presentation" aria-hidden="true">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 12" role="presentation" aria-hidden="true">
   <defs>
-    <linearGradient id="steel-line" x1="0" y1="0" x2="1200" y2="0" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#c8cdd3"/>
-      <stop offset=".28" stop-color="#69717b"/>
-      <stop offset=".72" stop-color="#343a42"/>
-      <stop offset="1" stop-color="#171b20" stop-opacity="0"/>
+    <linearGradient id="field-rule" x1="0" y1="0" x2="1200" y2="0" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#a8adb3"/>
+      <stop offset=".18" stop-color="#626970"/>
+      <stop offset=".62" stop-color="#343a40"/>
+      <stop offset="1" stop-color="#171a1d" stop-opacity="0"/>
     </linearGradient>
   </defs>
-  <circle cx="4" cy="5" r="3" fill="#c8cdd3"/>
-  <path d="M14 5h1186" stroke="url(#steel-line)" stroke-width="2"/>
+  <path d="M0 6H1200" stroke="#111417" stroke-width="6"/>
+  <path d="M0 6H1200" stroke="url(#field-rule)" stroke-width="1.5"/>
+  <path d="M0 2V10M7 4V8" stroke="#a8adb3" stroke-width="1"/>
 </svg>
