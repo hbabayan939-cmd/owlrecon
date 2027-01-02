@@ -1,10 +1,8 @@
 <div align="center">
 
-<img src="assets/OwlRecon-banner.jpeg" alt="OwlRecon Black Steel banner" width="100%" />
+<img src="assets/owlrecon-banner.jpg" alt="OwlRecon Black Steel banner" width="100%" />
 
 <br><br>
-
-<img src="assets/OwlRecon-Logo.jpeg" alt="OwlRecon Black Steel emblem" width="132" />
 
 # OWLRECON
 
