@@ -1,92 +1,97 @@
 <div align="center">
-  <img src="assets/OwlRecon-banner.jpeg" alt="OwlRecon — CLI-based network intelligence and security auditing toolkit" width="100%" />
-
-  <p>
-    <img src="https://img.shields.io/badge/status-early%20development-20C933?style=flat-square&labelColor=101510" alt="Status: early development" />
-    <img src="https://img.shields.io/badge/interface-command%20line-20C933?style=flat-square&labelColor=101510&logo=gnubash&logoColor=20C933" alt="Command-line interface" />
-    <img src="https://img.shields.io/badge/language-Python-20C933?style=flat-square&labelColor=101510&logo=python&logoColor=20C933" alt="Language: Python" />
-    <img src="https://img.shields.io/badge/use-authorized%20assessment-20C933?style=flat-square&labelColor=101510&logo=owasp&logoColor=20C933" alt="For authorized assessment" />
-  </p>
+  <img src="assets/OwlRecon-banner.jpeg" alt="OwlRecon — Black Steel Edition" width="100%" />
+  <br><br>
+  <img src="assets/OwlRecon-Logo.jpeg" alt="OwlRecon logo" width="128" />
+  <br><br>
+  <strong>NETWORK RECONNAISSANCE · SYSTEMS ANALYSIS · SECURITY ENGINEERING</strong>
+  <br><br>
+  <img src="https://img.shields.io/badge/STATUS-EARLY%20DEVELOPMENT-171b20?style=for-the-badge&labelColor=050607" alt="Status: early development" />
+  <img src="https://img.shields.io/badge/INTERFACE-CLI-171b20?style=for-the-badge&logo=gnubash&logoColor=c8cdd3&labelColor=050607" alt="Command-line interface" />
+  <img src="https://img.shields.io/badge/LANGUAGE-PYTHON-171b20?style=for-the-badge&logo=python&logoColor=c8cdd3&labelColor=050607" alt="Python" />
+  <img src="https://img.shields.io/badge/USE-AUTHORIZED%20ASSESSMENT-171b20?style=for-the-badge&labelColor=050607" alt="For authorized assessment" />
 </div>
 
-## Overview
+<img src="assets/section-divider.svg" alt="" width="100%" />
+
+## // OVERVIEW
+
+OwlRecon is a command-line toolkit being developed for network reconnaissance and system security assessment. It brings practical utilities into one modular interface, with a focus on clear output, repeatable workflows, and understanding the systems being examined.
+
+The project follows an engineering-first approach: inspect the environment, collect relevant information, and keep each operation explicit.
+
+> **Development status:** OwlRecon is an early-stage project. Some local system utilities are implemented; network discovery and scanning capabilities are still under development. Check the module documentation and source code for the current behavior.
 
 <img src="assets/section-divider.svg" alt="" width="100%" />
 
-OwlRecon is an early-stage command-line toolkit for network reconnaissance and security auditing. The project is intended to bring host discovery, port scanning, service enumeration, infrastructure mapping, and assessment findings into one focused workflow for authorized security work.
+## // MODULES
 
-Its design direction is straightforward: define scope, collect useful network context, and present observations in a form that supports analyst review.
-
-> **Project status:** The starter CLI shell can display help and a development version; it does not perform network discovery or scanning yet. All capabilities described here are planned. The terminal shown in the banner is illustrative artwork, not a live scan or supported command.
-
-## Planned capabilities
-
-<img src="assets/section-divider.svg" alt="" width="100%" />
-
-| Capability | Objective | Status |
+| MODULE | PURPOSE | STATUS |
 |:--|:--|:--:|
-| **Network reconnaissance** | Gather initial observations about explicitly scoped networks. | Planned |
-| **Host discovery** | Identify responsive systems within the authorized range. | Planned |
-| **Port scanning** | Find reachable ports on in-scope targets. | Planned |
-| **Service enumeration** | Collect service details for analyst review. | Planned |
-| **Infrastructure mapping** | Organize discovered assets and their relationships. | Planned |
-| **Security assessment** | Summarize observations to support validation and remediation. | Planned |
-
-## Intended workflow
+| **Port Scanner** | Check selected TCP ports on a target. | In development |
+| **System Enumeration** | Display local system information. | Available |
+| **Systemd Units** | List systemd units and services. | Available |
+| **File Viewer** | Read selected sections of a text file. | Available |
+| **UDP Scanner** | UDP port assessment. | Planned |
 
 <img src="assets/section-divider.svg" alt="" width="100%" />
 
-The planned workflow moves from target definition to analyst review. Each stage depends on clear authorization and a defined assessment scope.
+## // WORKFLOW
 
-```mermaid
-flowchart LR
-    A[Define authorized scope] --> B[Discover hosts]
-    B --> C[Inspect ports and services]
-    C --> D[Map infrastructure]
-    D --> E[Review findings]
+The tool is designed around small, explicit modules. Run the main entry point, select a module, and provide its target or options when required.
 
-    classDef stage fill:#101510,stroke:#20c933,color:#e6f0e7,stroke-width:1px;
-    class A,B,C,D,E stage;
+```text
+                 OWLRECON
+                    |
+             MODULE SELECTION
+                    |
+       +------------+------------+
+       |            |            |
+   INSPECTION    NETWORK      FILE
+    MODULES     ANALYSIS     REVIEW
+       |            |            |
+       +------------+------------+
+                    |
+               CLI OUTPUT
 ```
 
-## Design principles
-
 <img src="assets/section-divider.svg" alt="" width="100%" />
 
-| Principle | Application |
-|:--|:--|
-| **Scope first** | Make target boundaries explicit before assessment activity. |
-| **Analyst-focused** | Present findings with enough context for follow-up review. |
-| **Repeatable** | Keep assessment workflows and outputs consistent. |
-| **Responsible** | Limit use to systems where authorization has been granted. |
+## // GETTING STARTED
 
-## Getting started
+Clone the repository and run the CLI with Python 3:
 
-<img src="assets/section-divider.svg" alt="" width="100%" />
-
-The CLI shell uses Python's standard library and can be run from the repository:
-
-### Windows
 ```bash
-python owlrecon.py --help
-python owlrecon.py --version
-```
-### Linux/MacOS
-```bash
+git clone https://github.com/hbabayan939-cmd/owlrecon.git
+cd owlrecon
+
 python3 owlrecon.py --help
-python3 owlrecon.py --version
 ```
 
-These commands display CLI information only. No discovery or scanning functionality is implemented yet; setup instructions and supported platforms will be documented as the project develops.
-
-## Responsible use
+For module syntax and examples, see **[USAGE.md](USAGE.md)**.
 
 <img src="assets/section-divider.svg" alt="" width="100%" />
 
-Use OwlRecon only on networks and systems you own or have explicit permission to assess. Verify the approved targets and rules of engagement before conducting network activity.
+## // DESIGN PRINCIPLES
 
-## Contributing
+| PRINCIPLE | APPLICATION |
+|:--|:--|
+| **SCOPE FIRST** | Keep assessment targets and boundaries explicit. |
+| **MODULAR DESIGN** | Separate utilities by purpose and responsibility. |
+| **CLEAR OUTPUT** | Make results readable and useful for technical review. |
+| **RESPONSIBLE USE** | Run assessment activity only with proper authorization. |
 
 <img src="assets/section-divider.svg" alt="" width="100%" />
 
-OwlRecon is at the beginning of development. Issues and proposed improvements are welcome; include the use case and intended scope so changes can be discussed in context.
+## // RESPONSIBLE USE
+
+Use OwlRecon only on systems and networks you own or have explicit permission to assess. Confirm the approved scope and rules of engagement before conducting any security testing.
+
+<img src="assets/section-divider.svg" alt="" width="100%" />
+
+<div align="center">
+  <strong>OWLRECON // BLACK STEEL EDITION</strong>
+  <br>
+  <sub>RECON · ANALYZE · UNDERSTAND</sub>
+  <br><br>
+  <a href="https://github.com/hbabayan939-cmd/owlrecon">SOURCE REPOSITORY</a>
+</div>
