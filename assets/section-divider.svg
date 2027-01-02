@@ -1,13 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 12" role="presentation" aria-hidden="true">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 34" role="presentation" aria-hidden="true">
   <defs>
-    <linearGradient id="field-rule" x1="0" y1="0" x2="1200" y2="0" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#a8adb3"/>
-      <stop offset=".18" stop-color="#626970"/>
-      <stop offset=".62" stop-color="#343a40"/>
-      <stop offset="1" stop-color="#171a1d" stop-opacity="0"/>
+    <linearGradient id="steel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#aeb4ba"/>
+      <stop offset=".18" stop-color="#555c63"/>
+      <stop offset=".5" stop-color="#202428"/>
+      <stop offset=".82" stop-color="#70777e"/>
+      <stop offset="1" stop-color="#171a1d"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#c3c8cd" stop-opacity=".85"/>
+      <stop offset=".35" stop-color="#596168"/>
+      <stop offset=".72" stop-color="#30363b"/>
+      <stop offset="1" stop-color="#a4abb1" stop-opacity=".7"/>
     </linearGradient>
   </defs>
-  <path d="M0 6H1200" stroke="#111417" stroke-width="6"/>
-  <path d="M0 6H1200" stroke="url(#field-rule)" stroke-width="1.5"/>
-  <path d="M0 2V10M7 4V8" stroke="#a8adb3" stroke-width="1"/>
+  <path d="M0 17H1200" stroke="#090b0d" stroke-width="18"/>
+  <path d="M0 17H1200" stroke="url(#steel)" stroke-width="8"/>
+  <path d="M0 12H1200M0 22H1200" stroke="url(#edge)" stroke-width="1"/>
+  <path d="M0 5H34L44 17L34 29H0M1200 5H1166L1156 17L1166 29H1200" fill="#171a1d" stroke="#737b82" stroke-width="1.4"/>
+  <path d="M58 17H250M950 17H1142" stroke="#aeb4ba" stroke-opacity=".55" stroke-width="1"/>
+  <path d="M270 12L282 22M292 12L304 22M896 12L908 22M918 12L930 22" stroke="#aeb4ba" stroke-width="2"/>
+  <g fill="#171a1d" stroke="#c0c5ca" stroke-width="1.2">
+    <circle cx="18" cy="17" r="4"/><circle cx="1182" cy="17" r="4"/>
+  </g>
+  <g fill="#aeb4ba"><circle cx="18" cy="17" r="1.2"/><circle cx="1182" cy="17" r="1.2"/></g>
 </svg>
