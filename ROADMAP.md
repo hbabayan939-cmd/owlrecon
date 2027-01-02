@@ -7,7 +7,7 @@ I try to add in this list all bug fixes, module updates and future modules add i
 - [X] Create module for checking system information
 - [X] Create module for checking systemd running daemons list
 - [X] Creating smart file viewer module in range top: 0 - 250 and bottom: 251-500 rows
-- [] Creating USAGE.md for all project users
+- [X] Creating USAGE.md for all project users
 - [] Create module for scaning UDP ports
 - [] Use other packages for writing requirements.txt
 - [] Combine project with Nmap
