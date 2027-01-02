@@ -1,28 +1,77 @@
-# Simple guide how to use OwlRecon
+# OwlRecon / Usage Manual
 
-OwlRecon CLI-based network intelligence and security auditing toolkit for network reconnaissance, host discovery, port scanning, service enumeration, infrastructure mapping, and security assessment.
-This project is still uder development and cannot yet compete with other similar projects, but there are already modules available for use.
+OwlRecon is launched through `owlrecon.py`. Select a module first, then provide the arguments required by that module.
 
-## How ti use OwlRecon
-
-OwlRecon is works buy calling the main file `owlrecon.py`, along with module name, target, and any flags if they exist.
-Example
-
-### Option A
-
-```bash 
-python3 owlrecon.py <module_name> <target>
-```
-
-### Option B (with flags)
+## Command structure
 
 ```bash
-python3 owlrecon.py <module_name> <target> <flag>
+python3 owlrecon.py <module> [target] [ports] [options]
 ```
 
-OwlRecon has only 4 modules to use, but in furute they will be more than 4
+Available module names:
 
-1. Port Scanner (command name: port_scan)
-2. System Enumeration (command name: sys_enum)
-3. Systemd Units List (command name: unit_list)
-4. File viewer (command name: file_viewer)
+| Module | Required input |
+|:--|:--|
+| `port_scan` | Host and port list |
+| `sys_enum` | None |
+| `unit_list` | None |
+| `file_viewer` | File path |
+
+## 1. System enumeration
+
+Collects local system information, including username, hostname, kernel release, architecture, date and memory information.
+
+```bash
+python3 owlrecon.py sys_enum
+```
+
+## 2. Systemd unit listing
+
+Displays systemd unit information using the default unit type configured by the module.
+
+```bash
+python3 owlrecon.py unit_list
+```
+
+The module currently exposes the default service listing through the main OwlRecon CLI.
+
+## 3. TCP port checks
+
+Provide a hostname or IP address followed by a comma-separated list of ports. Port ranges are also accepted.
+
+```bash
+# Check individual ports
+python3 owlrecon.py port_scan 127.0.0.1 22,80,443
+
+# Check a port range
+python3 owlrecon.py port_scan 127.0.0.1 1-100
+
+# Combine ranges and individual ports
+python3 owlrecon.py port_scan 127.0.0.1 22,80,8000-8010
+```
+
+This module performs basic TCP connection checks. It is not a full service/version detector.
+
+## 4. File viewer
+
+Reads a file in two fixed sections:
+
+- `--top` — lines 1–250.
+- `--bottom` — lines 251–500.
+
+```bash
+# Read the first section
+python3 owlrecon.py file_viewer ./example.txt --top
+
+# Read the second section
+python3 owlrecon.py file_viewer ./example.txt --bottom
+```
+
+If the selected section extends beyond the end of the file, only the lines that exist are displayed.
+
+## Notes
+
+- Run commands from the repository directory.
+- Use `python3 owlrecon.py --help` to inspect the main CLI arguments.
+- Some modules depend on the host operating system and available system utilities.
+- Only scan systems and networks you own or are explicitly authorized to assess.
